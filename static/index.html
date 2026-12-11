@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>恩顿采购跟单工作台</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- 登录视图 -->
+  <div id="login-view">
+    <div class="login-card">
+      <div class="login-badge">跨境供应链采购跟单系统</div>
+      <h1 id="login-title">恩顿采购跟单工作台</h1>
+      <p class="sub">记录每一份材料 · 展现每一单进度 · AI 协同跟单</p>
+      <form id="login-form" onsubmit="event.preventDefault(); WB.doLogin();">
+        <label class="field-lbl">账号</label>
+        <input id="lg-user" type="text" placeholder="请输入用户名" autocomplete="username" required>
+        <label class="field-lbl">密码</label>
+        <input id="lg-pass" type="password" placeholder="请输入密码" autocomplete="current-password" required>
+        <div class="login-err" id="lg-err"></div>
+        <button type="submit" class="btn primary full lg" id="lg-btn">登 录 工 作 台</button>
+      </form>
+      <div class="login-tip">支持桌面端与手机浏览器访问 · 首次管理员默认账号 admin / admin123</div>
+    </div>
+  </div>
+
+  <!-- 主应用视图 -->
+  <div id="app-view" style="display:none;">
+    <header class="topbar">
+      <button class="menu-btn" onclick="WB.toggleSidebar()" aria-label="菜单">☰</button>
+      <div class="brand" onclick="WB.nav('dashboard')">
+        <span class="brand-dot">恩</span>
+        <span class="logo" id="app-title">恩顿采购跟单工作台</span>
+      </div>
+      <span class="spacer"></span>
+      <button class="btn ghost sm hide-sm" onclick="WB.toggleSecretary()">✨ AI 秘书</button>
+      <div class="user-chip">
+        <span id="user-name"></span>
+        <span class="role-badge" id="user-role-badge"></span>
+      </div>
+      <button class="btn ghost sm" onclick="WB.logout()">退出</button>
+    </header>
+
+    <div class="layout">
+      <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="WB.closeSidebar()"></div>
+      <aside class="sidebar" id="sidebar">
+        <div class="nav-group">日常工作</div>
+        <a data-view="dashboard" onclick="WB.nav('dashboard')"><span class="ico">📊</span>首页总览</a>
+        <a data-view="import" onclick="WB.nav('import')"><span class="ico">📥</span>导入中心</a>
+        <a data-view="orders" onclick="WB.nav('orders')"><span class="ico">📦</span>订单管理</a>
+        <a data-view="packing" onclick="WB.nav('packing')"><span class="ico">🚢</span>装箱数据</a>
+        <div class="nav-group">供应链与协同</div>
+        <a data-view="finance" onclick="WB.nav('finance')"><span class="ico">💰</span>财务往来</a>
+        <a data-view="suppliers" onclick="WB.nav('suppliers')"><span class="ico">🏭</span>供应商</a>
+        <a data-view="inspections" onclick="WB.nav('inspections')"><span class="ico">🔍</span>验货中心</a>
+        <a data-view="exhibitions" onclick="WB.nav('exhibitions')"><span class="ico">🪪</span>展会匹配</a>
+        <div class="nav-group">系统</div>
+        <a data-view="settings" onclick="WB.nav('settings')"><span class="ico">⚙️</span>系统设置</a>
+      </aside>
+      <main class="main" id="main"></main>
+    </div>
+  </div>
+
+  <!-- 全站 AI 悬浮秘书 -->
+  <button id="ai-fab" class="ai-fab" style="display:none;" onclick="WB.toggleSecretary()" title="统筹 AI 秘书">
+    <span>✨</span><span class="fab-txt">AI 秘书</span>
+  </button>
+
+  <div id="ai-drawer" class="ai-drawer" style="display:none;">
+    <div class="ai-head">
+      <div>
+        <div class="ai-title">✨ 统筹 AI 秘书</div>
+        <div class="ai-sub" id="ai-mode-hint">实时洞察全库订单、交期、货款与待办</div>
+      </div>
+      <div class="row-flex">
+        <button class="btn ghost xs" onclick="WB.clearSecretary()">清空</button>
+        <button class="btn ghost xs" onclick="WB.toggleSecretary(false)">✕</button>
+      </div>
+    </div>
+    <div class="ai-quick">
+      <button onclick="WB.askQuick('哪些订单已逾期或 7 天内即将交期？')">逾期与临期订单</button>
+      <button onclick="WB.askQuick('汇总当前货款总额、已付和未付尾款')">未付尾款汇总</button>
+      <button onclick="WB.askQuick('有多少未挂单的装箱数据？')">未挂单装箱</button>
+      <button onclick="WB.askQuick('整理当前未完成的待办事项')">待办清单</button>
+    </div>
+    <div class="ai-messages" id="ai-messages"></div>
+    <form class="ai-input-bar" onsubmit="event.preventDefault(); WB.sendSecretary();">
+      <input id="ai-input" type="text" placeholder="问我：某单进度、工厂欠款、交期风险..." autocomplete="off">
+      <button type="submit" class="btn primary sm" id="ai-send-btn">发送</button>
+    </form>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="lightbox-root"></div>
+  <div id="toast-root"></div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/views_dashboard.js"></script>
+  <script src="/static/js/views_import.js"></script>
+  <script src="/static/js/views_orders.js"></script>
+  <script src="/static/js/views_finance_suppliers.js"></script>
+  <script src="/static/js/views_inspection_exhibition.js"></script>
+  <script src="/static/js/views_settings_ai.js"></script>
+</body>
+</html>

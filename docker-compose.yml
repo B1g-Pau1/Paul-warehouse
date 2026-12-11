@@ -1,0 +1,15 @@
+services:
+  workbench:
+    build: .
+    container_name: endun-workbench
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    environment:
+      - TZ=Asia/Shanghai
+      - WORKBENCH_PORT=8765
+      - WORKBENCH_DATA_DIR=/app/data
+      - WORKBENCH_UPLOADS_DIR=/app/uploads
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads

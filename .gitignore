@@ -1,0 +1,24 @@
+# Python / 虚拟环境 / 缓存
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 运行期业务数据与留底原件（严禁进入代码仓库）
+data/
+uploads/
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# 打包与本机桌面配置
+dist/
+build/
+*.spec
+desktop_config.json
+
+# 编辑器与系统临时文件
+.DS_Store
+Thumbs.db
+*.tmp
