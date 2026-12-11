@@ -110,8 +110,12 @@ def file_md5(path: Path) -> str:
 
 
 def run_git(git_exe: str, args: list[str], repo_dir: Path | None = None, timeout: int = 20) -> subprocess.CompletedProcess:
+    env = os.environ.copy()
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    env["GCM_INTERACTIVE"] = "never"
     kw: dict = {
         "cwd": str(repo_dir or ROOT_DIR),
+        "env": env,
         "capture_output": True,
         "text": True,
         "encoding": "utf-8",
